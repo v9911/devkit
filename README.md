@@ -1,65 +1,87 @@
-# DevKit
+<!-- DevKit · developer tooling -->
+<div align="center">
 
-> A modular TypeScript toolkit for making everyday software development faster, safer, and less repetitive.
+<img src="https://capsule-render.vercel.app/api?type=rect&height=190&color=0:0B1220,55:172033,100:1D4ED8&text=DEVKIT&fontSize=58&fontColor=F8FAFC&fontAlignY=42&desc=Small%20tools.%20Less%20friction.%20Better%20flow.&descSize=16&descColor=BFDBFE&descAlignY=68" width="100%" alt="DevKit — Small tools. Less friction. Better flow." />
 
-![TypeScript](https://img.shields.io/badge/TypeScript-first-3178C6?logo=typescript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-tooling-339933?logo=node.js&logoColor=white) ![Status](https://img.shields.io/badge/status-in%20development-orange)
+**A modular TypeScript toolkit for everyday engineering workflows.**
 
-DevKit is a home for practical developer utilities: focused tools, reusable packages, command-line workflows, project generators, and automation that remove friction from daily engineering work.
+![TypeScript](https://img.shields.io/badge/TypeScript-first-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Runtime-Node.js-339933?logo=node.js&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Planning-orange)
+![Repository](https://img.shields.io/badge/Project-Developer_Tools-1D4ED8)
 
-The goal is simple: **turn repetitive development tasks into reliable, repeatable commands.**
-
-## ✨ Project goals
-
-- Build tools that solve real developer workflow problems.
-- Keep utilities modular, composable, and easy to adopt.
-- Prefer clear output, predictable behavior, and safe defaults.
-- Make common tasks scriptable in local development and CI.
-- Share reusable TypeScript code instead of duplicating it across projects.
-
-## 🧰 Planned toolkit
-
-| Area | Ideas |
-| --- | --- |
-| CLI utilities | Unified command interface, helpful errors, shell-friendly output |
-| Project scaffolding | Generate starter layouts and repeatable project structures |
-| Repository health | Inspect scripts, configuration, structure, and maintenance issues |
-| Configuration | Validate environment variables and JSON/YAML configuration |
-| Code quality | Markdown checks and lightweight project conventions |
-| Automation | Release helpers, changelog utilities, routine maintenance commands |
-
-These are project directions, not a claim that every tool is already implemented.
-
-## 🧭 Design principles
-
-- **Small modules:** each tool should have one clear responsibility.
-- **Type-safe:** use TypeScript to make interfaces explicit.
-- **Developer-first UX:** useful messages, sensible defaults, minimal setup.
-- **Automation-ready:** commands should work in scripts and CI pipelines.
-- **Maintainable:** testable code, documented behavior, consistent conventions.
-
-## 🗺️ Roadmap
-
-- [ ] Define package structure and CLI entry point
-- [ ] Add shared logging, errors, and command utilities
-- [ ] Implement first practical commands
-- [ ] Add unit and integration tests
-- [ ] Document installation and usage examples
-- [ ] Set up CI, release workflow, and versioning
-
-## 🧑‍💻 Tech direction
-
-**TypeScript · Node.js · CLI tooling · Automation · Testing**
-
-Dependencies will be selected around the needs of each module rather than added upfront.
-
-## 🤝 Contributions
-
-Ideas, bug reports, and focused contributions are welcome. Before opening a pull request, describe the problem your change solves and include tests or usage examples where appropriate.
-
-## 📄 License
-
-License and contribution guidelines will be added as the project takes shape.
+</div>
 
 ---
 
-*Build tools you wish every project already had.*
+## Why DevKit?
+
+Developers repeat the same small tasks across repositories: checking configuration, preparing project structure, validating conventions, generating files, and keeping routine maintenance in sync.
+
+**DevKit is planned as a collection of focused tools that make those tasks repeatable.** The direction is a TypeScript-first toolkit with clear interfaces, useful terminal output, and commands that can run locally or in CI.
+
+> **Current state:** this repository is a project blueprint. The toolkit, CLI, packages, and commands described below are planned—not shipped functionality yet.
+
+## What it is being designed to do
+
+| Work area | Intended utility |
+| --- | --- |
+| CLI workflows | A consistent command entry point, readable output, and actionable errors |
+| Project scaffolding | Generate starter files and repeatable project layouts |
+| Repository checks | Inspect scripts, configuration, structure, and common maintenance gaps |
+| Configuration | Validate environment variables and JSON/YAML files |
+| Code conventions | Apply lightweight, reusable project standards |
+| Maintenance | Help with changelogs, release preparation, and routine repository tasks |
+
+The first release should solve a small number of real problems well rather than bundle a long list of unrelated commands.
+
+## Design principles
+
+- **One tool, one job.** Keep utilities small and composable.
+- **Type-safe interfaces.** Make inputs, outputs, and failure cases explicit.
+- **Safe defaults.** Inspect or validate before changing files; explain destructive actions.
+- **Script-friendly.** Stable exit codes and machine-usable output where it matters.
+- **Low setup cost.** Avoid dependencies that do not serve a concrete use case.
+- **Documented behavior.** Every shipped command should have examples and limitations.
+
+## Workflow direction
+
+```mermaid
+flowchart LR
+    A[Developer task] --> B[DevKit command]
+    B --> C[Validate inputs]
+    C --> D[Run focused utility]
+    D --> E[Readable result]
+    D --> F[CI / shell automation]
+```
+
+This is the intended workflow, not a diagram of an existing CLI.
+
+## Roadmap
+
+- [ ] Choose package boundaries and CLI entry point
+- [ ] Define shared command, logging, and error conventions
+- [ ] Implement the first useful utility from a real workflow
+- [ ] Add focused tests and executable examples
+- [ ] Document installation, configuration, and exit behavior
+- [ ] Add CI and a versioned release process
+
+## Technology direction
+
+**TypeScript · Node.js · CLI tooling · Automation · Testing**
+
+Dependencies and supported Node.js versions will be selected and documented when the initial implementation is defined.
+
+## Contributing
+
+Ideas and issue reports are welcome. A useful proposal describes the repetitive task, the current manual steps, and the expected outcome. Keep contributions focused and include tests or examples when behavior is added.
+
+## License
+
+No license has been selected yet. Until a root `LICENSE` file is added, reuse and redistribution terms are not defined.
+
+<div align="center">
+
+*Build the tools you wish every project already had.*
+
+</div>
