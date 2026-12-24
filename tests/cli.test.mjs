@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+import test from "node:test";
+
+const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const cliPath = resolve(projectRoot, "dist/cli.js");
+
+function runCli(...args) {
+  return spawnSync(process.execPath, [cliPath, ...args], {
+    cwd: projectRoot,
+    encoding: "utf8",
+  });
+}
+
+test("shows help when no option is provided", () => {
+  const result = runCli();
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /Usage:\s+devkit \[option\]/);
+  assert.match(result.stdout, /--help/);
+  assert.equal(result.stderr, "");
+});
+
+test("supports --help and -h", () => {
+  for (const option of ["--help", "-h"]) {
+    const result = runCli(option);
+    assert.equal(result.status, 0);
+    assert.match(result.stdout, /A small command-line entry point/);
+  }
+});
+
+test("prints the current package version", () => {
+  for (const option of ["--version", "-v"]) {
+    const result = runCli(option);
+    assert.equal(result.status, 0);
+    assert.equal(result.stdout.trim(), "0.1.0");
+  }
+});
+
+test("rejects unknown options with a non-zero exit code", () => {
+  const result = runCli("--unknown");
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Unknown option or argument: --unknown/);
+  assert.match(result.stderr, /Usage:/);
+});
+
+test("rejects unexpected positional arguments", () => {
+  const result = runCli("generate", "something");
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /Unknown option or argument: generate something/);
+});
