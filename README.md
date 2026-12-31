@@ -25,6 +25,7 @@ The initial CLI deliberately stays small. It exposes a stable help/version contr
 | `devkit --help` / `devkit -h` | Prints usage and available options |
 | `devkit --version` / `devkit -v` | Prints the installed CLI version |
 | `devkit` | Shows help when no option is supplied |
+| `env-check <example-file> <target-file>` | Compares required variable names, reports missing/duplicate keys and malformed lines, and never prints values |
 | Unknown option | Prints an actionable error and exits with code `2` |
 
 ## Quick start
@@ -80,7 +81,7 @@ The implementation has no runtime dependencies. TypeScript is the only developme
 ## Roadmap
 
 - [x] Establish a strict TypeScript CLI, build, and test foundation
-- [ ] Add a safe environment-file validator that never prints values
+- [x] Add a safe environment-file validator that never prints values
 - [ ] Add repository health checks with clear, machine-usable results
 - [ ] Introduce project scaffolding only after its templates have real consumers
 - [ ] Document release and publishing rules before making the package public
