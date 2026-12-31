@@ -48,7 +48,7 @@ npx --no-install devkit --help
 
 The package is currently private and is not published to the npm registry.
 
-## Development
+Detailed behavior and parser limitations are described in [the env-check guide](docs/env-check.md).\n\n## Development
 
 ```bash
 npm install
