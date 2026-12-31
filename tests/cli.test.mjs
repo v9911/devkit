@@ -50,3 +50,22 @@ test("rejects unexpected positional arguments", () => {
   assert.equal(result.status, 2);
   assert.match(result.stderr, /Unknown option or argument: generate something/);
 });
+
+
+test("env-check reports missing names without exposing values", () => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const directory = mkdtempSync(resolve(tmpdir(), "devkit-env-"));
+  try {
+    const example = resolve(directory, "example.env");
+    const target = resolve(directory, "target.env");
+    writeFileSync(example, "API_TOKEN=super-secret\\nPORT=3000\\n# comment\\n");
+    writeFileSync(target, "PORT=8080\\n");
+    const result = runCli("env-check", example, target);
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /API_TOKEN/);
+    assert.doesNotMatch(result.stdout, /super-secret|8080|3000/);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
